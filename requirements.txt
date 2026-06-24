@@ -1,0 +1,6 @@
+pandas>=2.0
+numpy>=1.24
+PyYAML>=6.0
+# Optional: enables Claude-generated narrative commentary (mode=auto/claude).
+# The agent runs fully without it via the deterministic template fallback.
+anthropic>=0.40

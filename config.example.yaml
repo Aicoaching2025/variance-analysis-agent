@@ -1,0 +1,27 @@
+# vara configuration -- run with: python -m vara scan --config config.example.yaml
+data: examples/finance_actuals.csv
+
+# Minimum |percentage variance| to flag a KPI in a period.
+threshold: 0.05
+
+# Restrict to specific periods, or omit to scan all.
+# periods:
+#   - 2025-05
+#   - 2025-06
+
+# Narrative source:
+#   auto     -> use Claude if ANTHROPIC_API_KEY is set, else deterministic template
+#   template -> always use the built-in template (no API calls)
+#   claude   -> force Claude (falls back to template on any error)
+mode: auto
+
+# Claude model for narrative phrasing only (the math is never model-generated).
+model: claude-opus-4-8
+
+# Optional cap on number of findings.
+# max_findings: 10
+
+# Output paths.
+json: reports/variance.json
+html: reports/variance.html
+title: "Birds & Roses - Q2 Variance Brief"
